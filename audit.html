@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corkbox Co - Meta Ads Audit Strategy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #162642 0%, #1a2b4a 100%);
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .slide-container {
+            min-height: 100vh;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeInUp 0.6s ease-out;
+            margin-bottom: 60px;
+        }
+
+
+
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            height: 50px;
+            max-width: 200px;
+            object-fit: contain;
+        }
+
+        .slide-info {
+            text-align: right;
+            color: #b0c4de;
+        }
+
+        .slide-content {
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #cc5b27, #ff7b47);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #cc5b27;
+            border-bottom: 3px solid #cc5b27;
+            padding-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #cc5b27;
+        }
+
+        h4 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #ff7b47;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: #b0c4de;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #cc5b27, #ff7b47);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px auto;
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .highlight-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .content-grid-three {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, rgba(204, 91, 39, 0.1), rgba(255, 123, 71, 0.1));
+            border: 1px solid #cc5b27;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .metric-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #cc5b27;
+            margin-bottom: 10px;
+        }
+
+        .metric-label {
+            font-size: 1.1rem;
+            color: #b0c4de;
+        }
+
+        .performance-card {
+            background: rgba(22, 38, 66, 0.3);
+            border-left: 4px solid #cc5b27;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .performance-title {
+            font-weight: bold;
+            color: #cc5b27;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .key-insight {
+            background: rgba(204, 91, 39, 0.1);
+            border: 2px solid #cc5b27;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .region-card {
+            background: linear-gradient(135deg, rgba(204, 91, 39, 0.1), rgba(255, 123, 71, 0.1));
+            border: 1px solid #cc5b27;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .action-phase {
+            background: linear-gradient(135deg, rgba(204, 91, 39, 0.2), rgba(255, 123, 71, 0.1));
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #cc5b27;
+        }
+
+        .phase-number {
+            background: #cc5b27;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .phase-title {
+            font-size: 1.8rem;
+            color: #cc5b27;
+            margin-bottom: 10px;
+        }
+
+        .phase-duration {
+            color: #b0c4de;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .emoji {
+            font-size: 1.2em;
+            margin-right: 8px;
+        }
+
+        .action-item {
+            background: rgba(204, 91, 39, 0.1);
+            border: 1px solid #cc5b27;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+
+
+        .comparison-table {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .table-header {
+            background: linear-gradient(135deg, #cc5b27, #ff7b47);
+            padding: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 1px;
+            background: rgba(204, 91, 39, 0.1);
+        }
+
+        .table-cell {
+            padding: 15px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .status-good {
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .status-warning {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+
+        .status-bad {
+            color: #f87171;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .content-grid,
+            .content-grid-three {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .slide-container {
+                padding: 20px 10px;
+            }
+
+            .slide-content {
+                padding: 30px 20px;
+            }
+
+            .table-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Slide 1: Title -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-info">
+                <div><strong>Meta Ads Audit</strong></div>
+                <div>September 2025</div>
+            </div>
+        </div>
+
+        <div class="slide-content hero-section">
+            <h1>Corkbox Co</h1>
+            <div class="subtitle">Comprehensive Meta Ads Performance Audit</div>
+            <div class="highlight-box">
+                <div class="highlight-number">30-Day Analysis</div>
+                <div>Three Markets • 976 Purchases • $330K+ Revenue</div>
+            </div>
+            <div style="margin-top: 40px; font-size: 1.1rem; color: #b0c4de;">
+                Strategic Optimization Roadmap for 15-25% Performance Uplift
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Executive Summary -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-info">Executive Summary</div>
+        </div>
+
+        <div class="slide-content">
+            <h2>Executive Summary</h2>
+            <div class="content-grid">
+                <div>
+                    <h3><span class="emoji">📊</span>Current Performance</h3>
+                    <div class="metric-card">
+                        <div class="metric-number">4.30x</div>
+                        <div class="metric-label">Global ROAS</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">976</div>
+                        <div class="metric-label">Total Purchases</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">$330K+</div>
+                        <div class="metric-label">Revenue Generated</div>
+                    </div>
+                </div>
+                <div>
+                    <h3><span class="emoji">🎯</span>Key Findings</h3>
+                    <div class="key-insight">
+                        <strong>🔥 Critical Insight:</strong> Strong foundational performance with clear optimization paths for 15-25% improvement through structural consolidation and creative refresh.
+                    </div>
+                    <div class="performance-card">
+                        <div class="performance-title">EU leads efficiency (4.83x ROAS)</div>
+                        But needs volume scaling
+                    </div>
+                    <div class="performance-card">
+                        <div class="performance-title">US delivers volume (328 purchases)</div>
+                        But ROAS declining as flagged
+                    </div>
+                    <div class="performance-card">
+                        <div class="performance-title">UK consolidation success</div>
+                        But frequency management needed
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Regional Performance Breakdown -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-info">Regional Performance</div>
+        </div>
+
+        <div class="slide-content">
+            <h2>Regional Performance Breakdown</h2>
+            
+            <div class="comparison-table">
+                <div class="table-header">30-Day Performance Comparison</div>
+                <div class="table-row" style="background: rgba(204, 91, 39, 0.2); font-weight: bold;">
+                    <div class="table-cell">Market</div>
+                    <div class="table-cell">ROAS</div>
+                    <div class="table-cell">Purchases</div>
+                    <div class="table-cell">Status</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">🇺🇸 US</div>
+                    <div class="table-cell">4.30x</div>
+                    <div class="table-cell">328</div>
+                    <div class="table-cell status-good">✅ Above Target</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">🇬🇧 UK</div>
+                    <div class="table-cell">3.68x</div>
+                    <div class="table-cell">439</div>
+                    <div class="table-cell status-bad">❌ Below Target</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">🇪🇺 EU</div>
+                    <div class="table-cell">4.83x</div>
+                    <div class="table-cell">209</div>
+                    <div class="table-cell status-good">✅ Above Target</div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="region-card">
+                    <h3>🇺🇸 US Market - Volume Leader</h3>
+                    <div><strong>Strength:</strong> Highest conversion rate (4.40%)</div>
+                    <div><strong>Challenge:</strong> ROAS declining trend</div>
+                    <div><strong>Action:</strong> Creative refresh priority</div>
+                </div>
+                <div class="region-card">
+                    <h3>🇬🇧 UK Market - Consolidation Success</h3>
+                    <div><strong>Strength:</strong> Single Advantage+ campaign working</div>
+                    <div><strong>Challenge:</strong> Frequency climbing to 2.34</div>
+                    <div><strong>Action:</strong> Audience expansion needed</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Campaign Structure Analysis -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-info">Campaign Structure</div>
+        </div>
+
+        <div class="slide-content">
+            <h2>Campaign Structure Assessment</h2>
+            
+            <div class="content-grid-three">
+                <div class="region-card">
+                    <h3>🇺🇸 US Account</h3>
+                    <div class="metric-number" style="font-size: 2rem;">9</div>
+                    <div class="metric-label">Campaigns</div>
+                    <div style="margin-top: 15px;">
+                        <span class="status-warning">⚠️ Needs Consolidation</span>
+                    </div>
+                </div>
+                <div class="region-card">
+                    <h3>🇬🇧 UK Account</h3>
+                    <div class="metric-number" style="font-size: 2rem;">1</div>
+                    <div class="metric-label">Campaign</div>
+                    <div style="margin-top: 15px;">
+                        <span class="status-good">✅ Best Practice</span>
+                    </div>
+                </div>
+                <div class="region-card">
+                    <h3>🇪🇺 EU Account</h3>
+                    <div class="metric-number" style="font-size: 2rem;">15</div>
+                    <div class="metric-label">Campaigns</div>
+                    <div style="margin-top: 15px;">
+                        <span class="status-bad">❌ Over-fragmented</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="key-insight">
+                <h3><span class="emoji">🏆</span>UK's Consolidation Success Story</h3>
+                <p>The consolidated Advantage+ Shopping Campaign demonstrates Meta's AI optimization power:</p>
+                <ul>
+                    <li><strong>Single campaign</strong> handling 439 purchases efficiently</li>
+                    <li><strong>Simplified management</strong> structure reducing complexity</li>
+                    <li><strong>Blueprint</strong> for US and EU optimization</li>
+                </ul>
+            </div>
+
+            <div class="content-grid">
+                <div class="performance-card">
+                    <div class="performance-title">US Consolidation Opportunity</div>
+                    9-campaign structure hampering Meta's learning cycles and diluting budget effectiveness
+                </div>
+                <div class="performance-card">
+                    <div class="performance-title">EU Urgent Restructuring</div>
+                    15 campaigns creating significant inefficiencies and overlap issues
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Creative Performance Analysis -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-info">Creative Performance</div>
+        </div>
+
+        <div class="slide-content">
+            <h2>UGC Creative Dominance Analysis</h2>
+            
+            <div class="highlight-box">
+                <div class="highlight-number">90%+</div>
+                <div>Performance Driven by UGC Content</div>
+            </div>
+
+            <div class="content-grid">
+                <div>
+                    <h3><span class="emoji">📹</span>US UGC Performance</h3>
+                    <div class="metric-card">
+                        <div class="metric-number">89.7%</div>
+                        <div class="metric-label">of ads are UGC</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">92.7%</div>
+                        <div class="metric-label">of spend on UGC</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">91.8%</div>
+                        <div class="metric-label">of purchases from UGC</div>
+                    </div>
+                </div>
+                <div>
+                    <h3><span class="emoji">🎯</span>Winning Creative Angles</h3>
+                    <div class="performance-card">
+                        <div class="performance-title">"Gifting" Theme</div>
+                        Validated across all regions as primary angle
+                    </div>
+                    <div class="performance-card">
+                        <div class="performance-title">"Memory/Nostalgia"</div>
+                        "Remember," "Obsessed," "Perfect Gift"
+                    </div>
+                    <div class="performance-card">
+                        <div class="performance-title">"Future Legacy"</div>
+                        "Open in 20 years" concept
+                    </div>
+                    <div class="performance-card">
+                        <div class="performance-title">Product Demo</div>
+                        "Adding Cork," "Collect Corks"
+                    </div>
+                </div>
+            </div>
+
+            <div class="key-insight">
+                <h3><span class="emoji">⚠️</span>Creative Fatigue Risk Assessment</h3>
+                <div class="content-grid-three">
+                    <div class="region-card">
+                        <h4>US Market</h4>
+                        <div class="status-good">1 ad >3.0 frequency</div>
+                        <div>Minimal risk</div>
+                    </div>
+                    <div class="region-card">
+                        <h4>UK Market</h4>
+                        <div class="status-good">0 ads >3.0 frequency</div>
+                        <div>Well managed</div>
+                    </div>
+                    <div class="region-card">
+                        <h4>EU Market</h4>
+                        <div class="status-bad">12 ads >3.0 frequency</div>
+                        <div>Action required</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Immediate Action Plan -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-info">Action Plan</div>
+        </div>
+
+        <div class="slide-content">
+            <h2>Immediate Action Plan</h2>
+            
+            <div class="action-phase">
+                <div class="phase-number">1</div>
+                <div class="phase-title">Priority Actions (Week 1-2)</div>
+                <div class="phase-duration">Immediate Impact</div>
+                
+                <div class="content-grid-three">
+                    <div class="action-item">
+                        <h4><span class="emoji">🇬🇧</span>UK Frequency Management</h4>
+                        <ul>
+                            <li>Expand audiences by 25-50%</li>
+                            <li>Introduce new UGC creatives</li>
+                            <li>Test awareness campaigns</li>
+                        </ul>
+                    </div>
+                    <div class="action-item">
+                        <h4><span class="emoji">🇺🇸</span>US ROAS Recovery</h4>
+                        <ul>
+                            <li>Pause bottom 20% ads by ROAS</li>
+                            <li>Launch new Arina creative</li>
+                            <li>Consolidate to 3-4 campaigns</li>
+                        </ul>
+                    </div>
+                    <div class="action-item">
+                        <h4><span class="emoji">🇪🇺</span>EU Preparation</h4>
+                        <ul>
+                            <li>Audit campaign overlap</li>
+                            <li>Create consolidation plan</li>
+                            <li>Test German translations</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-phase">
+                <div class="phase-number">2</div>
+                <div class="phase-title">Quick Wins (Week 3-4)</div>
+                <div class="phase-duration">Performance Optimization</div>
+                
+                <div class="content-grid">
+                    <div class="action-item">
+                        <h4><span class="emoji">🎨</span>Creative Optimization</h4>
+                        <ul>
+                            <li>Scale winning "Gifting" angles</li>
+                            <li>Test new Reels format emphasis</li>
+                            <li>A/B test memory-based hooks</li>
+                        </ul>
+                    </div>
+                    <div class="action-item">
+                        <h4><span class="emoji">💰</span>Budget Reallocation</h4>
+                        <ul>
+                            <li>US: 30% shift to top performers</li>
+                            <li>EU: Consolidate into 3-5 campaigns</li>
+                            <li>UK: Expand reach while maintaining budget</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Expected Impact & ROI -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-info">Expected Impact</div>
+        </div>
+
+        <div class="slide-content">
+            <h2>Expected Impact & ROI Projections</h2>
+            
+            <div class="highlight-box">
+                <div class="highlight-number">15-25%</div>
+                <div>Performance Uplift Target</div>
+            </div>
+
+            <div class="content-grid">
+                <div>
+                    <h3><span class="emoji">📈</span>Conservative Projections (30 Days)</h3>
+                    <div class="metric-card">
+                        <div class="metric-number">+0.6x</div>
+                        <div class="metric-label">ROAS Improvement</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">+30%</div>
+                        <div class="metric-label">Purchase Volume</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">High</div>
+                        <div class="metric-label">Confidence Level</div>
+                    </div>
+                </div>
+                <div>
+                    <h3><span class="emoji">🚀</span>Aggressive Projections (60 Days)</h3>
+                    <div class="performance-card">
+                        <div class="performance-title">US: 4.30x → 5.0x ROAS</div>
+                        +16% improvement with consolidation
+                    </div>
+                    <div class="performance-card">
+                        <div class="performance-title">UK: 3.68x → 4.2x ROAS</div>
+                        +14% improvement with frequency fix
+                    </div>
+                    <div class="performance-card">
+                        <div class="performance-title">EU: 4.83x → 5.5x ROAS</div>
+                        +14% improvement with restructure
+                    </div>
+                </div>
+            </div>
+
+            <div class="key-insight">
+                <h3><span class="emoji">🎯</span>Success Metrics to Track</h3>
+                <div class="content-grid">
+                    <div>
+                        <ul>
+                            <li>UK frequency below 2.0</li>
+                            <li>US ROAS above 4.5x</li>
+                            <li>EU consolidation to &lt;5 campaigns</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul>
+                            <li>Overall account ROAS above 4.5x</li>
+                            <li>25%+ increase in total purchases</li>
+                            <li>Maintained UGC performance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Next Steps & Timeline -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <img src="https://res.cloudinary.com/dcnabm5nc/image/upload/v1754585626/lead-guru-new-logo-W-450_oyvumx.webp" alt="Lead Guru Logo" class="logo">
+            <div class="slide-info">Next Steps</div>
+        </div>
+
+        <div class="slide-content">
+            <h2>Implementation Timeline & Next Steps</h2>
+            
+            <div class="action-phase">
+                <div class="phase-number">📋</div>
+                <div class="phase-title">Implementation Roadmap</div>
+                <div class="phase-duration">Clear Path Forward</div>
+                
+                <div class="content-grid">
+                    <div class="action-item">
+                        <h4><span class="emoji">⏱️</span>This Week</h4>
+                        <ul>
+                            <li>Finalize optimization priorities with client</li>
+                            <li>Begin UK frequency management</li>
+                            <li>Prepare new UGC creative assets</li>
+                            <li>Start US campaign consolidation audit</li>
+                        </ul>
+                    </div>
+                    <div class="action-item">
+                        <h4><span class="emoji">📅</span>Next 2-4 Weeks</h4>
+                        <ul>
+                            <li>Execute all immediate actions</li>
+                            <li>Monitor performance improvements</li>
+                            <li>Implement creative refresh schedule</li>
+                            <li>Begin EU restructuring preparation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="key-insight">
+                <h3><span class="emoji">🔥</span>Key Takeaway</h3>
+                <p style="font-size: 1.2rem; text-align: center; line-height: 1.8;">
+                    Corkbox Co has a <strong>strong advertising foundation</strong> with clear, proven optimization opportunities. 
+                    The UK's consolidation success provides a <strong>blueprint for 20-25% performance improvement</strong> 
+                    across US and EU markets within 60 days.
+                </p>
+            </div>
+
+            <div class="highlight-box">
+                <div style="font-size: 1.5rem; margin-bottom: 15px;">Ready to Execute?</div>
+                <div>Let's implement these optimizations and unlock Corkbox Co's growth potential</div>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+</html>
